@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AI4RA/prompt-library/components/rfa-document-requirement-changes/schema.json",
+  "title": "RFA Document Requirement Changes — Output",
+  "description": "Documents an announcement modifies from the sponsor's standard set (modifies_default names the code) or adds (modifies_default null). Callers that accept an object wrapping the array (for example under \"documents\") should unwrap it.",
+  "version": "1.0.0",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "code",
+      "label",
+      "description",
+      "page_limit",
+      "format_spec",
+      "is_required",
+      "is_per_person",
+      "modifies_default",
+      "source_text"
+    ],
+    "properties": {
+      "code": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Machine-readable snake_case identifier for the document (e.g. \"proposal_narrative\"). Free text: the prompt does not fix a vocabulary."
+      },
+      "label": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Human-readable document name (e.g. \"Project Narrative\")."
+      },
+      "description": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "What the document contains."
+      },
+      "page_limit": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Page limit when one is specified, otherwise null."
+      },
+      "format_spec": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Format requirements (e.g. \"PDF, 11-point font\"), or null."
+      },
+      "is_required": {
+        "type": "boolean",
+        "description": "True when the document is required."
+      },
+      "is_per_person": {
+        "type": "boolean",
+        "description": "True when one copy is needed per key personnel member."
+      },
+      "modifies_default": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The code of the sponsor default this entry modifies, or null when the document is new."
+      },
+      "source_text": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Brief excerpt from the announcement that defines this requirement."
+      }
+    }
+  }
+}

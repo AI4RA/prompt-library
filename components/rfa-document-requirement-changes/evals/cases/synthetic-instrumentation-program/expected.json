@@ -1,0 +1,46 @@
+[
+  {
+    "code": "proposal_narrative",
+    "label": "Project Description",
+    "description": "The main technical body of the proposal; this program allows up to 20 pages.",
+    "page_limit": 20,
+    "format_spec": null,
+    "is_required": true,
+    "is_per_person": false,
+    "modifies_default": "proposal_narrative",
+    "source_text": "The Project Description may be up to 20 pages."
+  },
+  {
+    "code": "instrument_inventory_table",
+    "label": "Instrument Inventory Table",
+    "description": "Comparable instruments already available at the institution, as a supplementary document.",
+    "page_limit": 2,
+    "format_spec": null,
+    "is_required": true,
+    "is_per_person": false,
+    "modifies_default": null,
+    "source_text": "Proposals must include an Instrument Inventory Table listing comparable instruments already available at the institution"
+  },
+  {
+    "code": "management_plan",
+    "label": "Management Plan",
+    "description": "How instrument time will be shared among users.",
+    "page_limit": 3,
+    "format_spec": null,
+    "is_required": true,
+    "is_per_person": false,
+    "modifies_default": null,
+    "source_text": "Proposals must include a Management Plan, no more than 3 pages"
+  },
+  {
+    "code": "letter_of_institutional_commitment",
+    "label": "Letter of Institutional Commitment",
+    "description": "Signed by an authorized organizational representative; confirms support for operations and maintenance after the award ends.",
+    "page_limit": null,
+    "format_spec": null,
+    "is_required": true,
+    "is_per_person": false,
+    "modifies_default": null,
+    "source_text": "A Letter of Institutional Commitment, signed by an authorized organizational representative, must confirm support for operations and maintenance"
+  }
+]

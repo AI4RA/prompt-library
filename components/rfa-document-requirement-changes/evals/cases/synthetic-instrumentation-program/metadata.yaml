@@ -1,0 +1,26 @@
+case: "Synthetic instrumentation program: one modification, three additions"
+source: "Invented solicitation and sponsor defaults written for this case"
+retrieved: 2026-12-01
+
+structural_features:
+  - short-announcement
+  - defaults-supplied
+  - page-limit-override
+  - added-documents
+
+schema_features:
+  - modifies-default
+  - new-documents
+  - source-text-excerpt
+  - unchanged-defaults-omitted
+
+# Drafted with an AI assistant. A human reviewer sets validated_by and
+# validated_at after checking expected.json against the input.
+validated_by: null
+validated_at: null
+validated_against_version: "1.0.0"
+
+notes: |
+  Compare by document: codes for added documents are free text. Defaults the
+      announcement leaves unchanged (project summary, biosketch, budget
+      justification, data management plan) must not appear.

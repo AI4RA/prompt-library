@@ -3024,6 +3024,156 @@
       }
     },
     {
+      "component_id": "prompt.rfa-document-requirement-changes",
+      "slug": "rfa-document-requirement-changes",
+      "name": "rfa-document-requirement-changes",
+      "summary": "Given a funding opportunity announcement's text and the sponsor's standard documents, lists the documents the announcement modifies (a different page limit, format or description) and the documents it adds. It is the second of two passes; [`sponsor-standard-documents`](../sponsor-standard-documents/) is the first.",
+      "version": "1.0.0",
+      "category": "extraction",
+      "domain": "research-administration",
+      "status": "experimental",
+      "tags": [
+        "rfa",
+        "foa",
+        "nofo",
+        "requirements",
+        "documents",
+        "proposal-preparation",
+        "json"
+      ],
+      "audience": [
+        "pre-award-staff",
+        "ingest-pipelines",
+        "proposal-checklist-builders"
+      ],
+      "paths": {
+        "component_dir": "components/rfa-document-requirement-changes",
+        "readme": "components/rfa-document-requirement-changes/README.md",
+        "prompt": "components/rfa-document-requirement-changes/prompt.md",
+        "schema": "components/rfa-document-requirement-changes/schema.json",
+        "evals_dir": "components/rfa-document-requirement-changes/evals",
+        "eval_case_metadata_glob": "components/rfa-document-requirement-changes/evals/cases/*/metadata.yaml",
+        "eval_reports_dir": "components/rfa-document-requirement-changes/evals/reports"
+      },
+      "manifestations": [
+        {
+          "type": "prompt",
+          "path": "components/rfa-document-requirement-changes/prompt.md",
+          "version": "1.0.0",
+          "role": "canonical_prompt"
+        }
+      ],
+      "contracts": {
+        "output": {
+          "format": "json_array",
+          "scope": "repo_local_document_requirements_contract",
+          "notes": "Repo-local contract: documents an announcement modifies (modifies_default names the code) or adds, with the announcement's words in source_text.",
+          "schema_path": "components/rfa-document-requirement-changes/schema.json",
+          "schema_entrypoints": [
+            "#"
+          ],
+          "validation_surfaces": [
+            "json_schema",
+            "golden_eval_cases"
+          ]
+        }
+      },
+      "evaluation": {
+        "case_count": 1,
+        "report_count": 0,
+        "last_fully_evaluated_version": "1.0.0",
+        "current_version_is_fully_evaluated": true
+      },
+      "related_components": [
+        {
+          "slug": "sponsor-standard-documents",
+          "relationship": "paired_two_pass_pipeline",
+          "notes": "Produces the sponsor_defaults_json input."
+        },
+        {
+          "slug": "solicitation-doc-modifications-udm",
+          "relationship": "alternative_design_same_task",
+          "notes": "Same question with a fixed code vocabulary."
+        }
+      ],
+      "triad_integration": {
+        "evaluation_datasets": [],
+        "harness_notes": "Replace {sponsor_defaults_json} in the prompt text with the first pass's output before sending; hash the prompt before substitution."
+      }
+    },
+    {
+      "component_id": "prompt.rfa-sectioned-checklist",
+      "slug": "rfa-sectioned-checklist",
+      "name": "rfa-sectioned-checklist",
+      "summary": "Turns the OCR text of a funding opportunity announcement (RFA, FOA, NOFO) into one JSON object: a two to three sentence summary and a list of sections, each holding typed items with parsed dates, numbers and booleans, so a system can both show the checklist and fill structured fields (deadlines, award floor and ceiling, opportunity number) from it.",
+      "version": "1.0.0",
+      "category": "extraction",
+      "domain": "research-administration",
+      "status": "experimental",
+      "tags": [
+        "rfa",
+        "foa",
+        "nofo",
+        "checklist",
+        "extraction",
+        "json",
+        "ocr"
+      ],
+      "audience": [
+        "pre-award-staff",
+        "ingest-pipelines"
+      ],
+      "paths": {
+        "component_dir": "components/rfa-sectioned-checklist",
+        "readme": "components/rfa-sectioned-checklist/README.md",
+        "prompt": "components/rfa-sectioned-checklist/prompt.md",
+        "schema": "components/rfa-sectioned-checklist/schema.json",
+        "evals_dir": "components/rfa-sectioned-checklist/evals",
+        "eval_case_metadata_glob": "components/rfa-sectioned-checklist/evals/cases/*/metadata.yaml",
+        "eval_reports_dir": "components/rfa-sectioned-checklist/evals/reports"
+      },
+      "manifestations": [
+        {
+          "type": "prompt",
+          "path": "components/rfa-sectioned-checklist/prompt.md",
+          "version": "1.0.0",
+          "role": "canonical_prompt"
+        }
+      ],
+      "contracts": {
+        "output": {
+          "format": "json_object",
+          "scope": "repo_local_rfa_sections_contract",
+          "notes": "Repo-local contract: a summary plus sections of typed items (parsed dates, numbers and booleans) from an announcement's OCR text. The JSON layout is written into the prompt itself; schema.json describes it.",
+          "schema_path": "components/rfa-sectioned-checklist/schema.json",
+          "schema_entrypoints": [
+            "#"
+          ],
+          "validation_surfaces": [
+            "json_schema",
+            "golden_eval_cases"
+          ]
+        }
+      },
+      "evaluation": {
+        "case_count": 1,
+        "report_count": 0,
+        "last_fully_evaluated_version": "1.0.0",
+        "current_version_is_fully_evaluated": true
+      },
+      "related_components": [
+        {
+          "slug": "rfa-checklist-extraction-udm",
+          "relationship": "alternative_design_same_task",
+          "notes": "Field-level output with evidence, for the same announcements."
+        }
+      ],
+      "triad_integration": {
+        "evaluation_datasets": [],
+        "harness_notes": "Send prompt.md's prompt section verbatim as the system message and the announcement's OCR markdown as the user message. One synthetic case so far; compare it with rfa-checklist-extraction-udm on a shared reference set before relying on either."
+      }
+    },
+    {
       "component_id": "prompt.risk-domain-assessment-udm",
       "slug": "risk-domain-assessment-udm",
       "name": "risk-domain-assessment-udm",
@@ -3371,6 +3521,82 @@
           "status": "repo_local_sponsor_defaults_contract",
           "notes": "The requirement codes are shared locally across prompt-library components and can map into UDM-backed systems, but the contract itself is maintained only in this repo."
         }
+      }
+    },
+    {
+      "component_id": "prompt.sponsor-standard-documents",
+      "slug": "sponsor-standard-documents",
+      "name": "sponsor-standard-documents",
+      "summary": "Given a sponsor agency's name, lists the proposal documents that sponsor typically requires for all research proposals, whatever the program: a code, a label, a one-sentence description, the page limit, the format, and whether each is required and needed once per key person. It is the first of two passes; [`rfa-document-requirement-changes`](../rfa-document-requirement-changes/) is the second.",
+      "version": "1.0.0",
+      "category": "research",
+      "domain": "research-administration",
+      "status": "experimental",
+      "tags": [
+        "sponsor",
+        "requirements",
+        "defaults",
+        "proposal-preparation",
+        "json"
+      ],
+      "audience": [
+        "pre-award-staff",
+        "ingest-pipelines",
+        "proposal-checklist-builders"
+      ],
+      "paths": {
+        "component_dir": "components/sponsor-standard-documents",
+        "readme": "components/sponsor-standard-documents/README.md",
+        "prompt": "components/sponsor-standard-documents/prompt.md",
+        "schema": "components/sponsor-standard-documents/schema.json",
+        "evals_dir": "components/sponsor-standard-documents/evals",
+        "eval_case_metadata_glob": "components/sponsor-standard-documents/evals/cases/*/metadata.yaml",
+        "eval_reports_dir": "components/sponsor-standard-documents/evals/reports"
+      },
+      "manifestations": [
+        {
+          "type": "prompt",
+          "path": "components/sponsor-standard-documents/prompt.md",
+          "version": "1.0.0",
+          "role": "canonical_prompt"
+        }
+      ],
+      "contracts": {
+        "output": {
+          "format": "json_array",
+          "scope": "repo_local_document_requirements_contract",
+          "notes": "Repo-local contract: the documents a sponsor typically requires for all research proposals, with free-text codes.",
+          "schema_path": "components/sponsor-standard-documents/schema.json",
+          "schema_entrypoints": [
+            "#"
+          ],
+          "validation_surfaces": [
+            "json_schema",
+            "golden_eval_cases"
+          ]
+        }
+      },
+      "evaluation": {
+        "case_count": 1,
+        "report_count": 0,
+        "last_fully_evaluated_version": "1.0.0",
+        "current_version_is_fully_evaluated": true
+      },
+      "related_components": [
+        {
+          "slug": "rfa-document-requirement-changes",
+          "relationship": "paired_two_pass_pipeline",
+          "notes": "Defaults feed the announcement-specific pass."
+        },
+        {
+          "slug": "sponsor-doc-defaults-udm",
+          "relationship": "alternative_design_same_task",
+          "notes": "Same question with a fixed code vocabulary and conditional requirements."
+        }
+      ],
+      "triad_integration": {
+        "evaluation_datasets": [],
+        "harness_notes": "First pass of a two-pass pipeline; its output becomes the sponsor_defaults_json input of rfa-document-requirement-changes."
       }
     },
     {
