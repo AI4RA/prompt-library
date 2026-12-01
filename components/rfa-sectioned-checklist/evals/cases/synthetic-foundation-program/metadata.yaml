@@ -1,0 +1,29 @@
+case: "Synthetic foundation program, every section type"
+source: "Invented announcement written for this case"
+retrieved: 2026-12-01
+
+structural_features:
+  - short-announcement
+  - foundation-sponsor
+  - loi-and-full-deadline
+  - required-and-optional-components
+
+schema_features:
+  - all-section-types
+  - parsed-dates
+  - currency-parsed-number
+  - duration-in-months
+  - boolean-item
+  - is-required-flag
+
+# Drafted with an AI assistant. A human reviewer sets validated_by and
+# validated_at after checking expected.json against the input.
+validated_by: null
+validated_at: null
+validated_against_version: "1.0.0"
+
+notes: |
+  Labels, item keys and wording in expected.json are one acceptable answer:
+      compare by section and by value (dates, numbers, required flags), not by
+      exact label text. The prompt names no item key for every item, so keys
+      outside its preferred list may differ or be null.

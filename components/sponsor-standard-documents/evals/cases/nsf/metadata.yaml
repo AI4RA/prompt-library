@@ -1,0 +1,25 @@
+case: "National Science Foundation standard documents"
+source: "NSF Proposal & Award Policies & Procedures Guide (PAPPG), Chapter II"
+retrieved: 2026-12-01
+
+structural_features:
+  - full-sponsor-name
+  - federal-sponsor
+
+schema_features:
+  - per-person-documents
+  - page-limits
+  - optional-document
+
+# Drafted with an AI assistant. A human reviewer sets validated_by and
+# validated_at after checking expected.json against the input.
+validated_by: null
+validated_at: null
+validated_against_version: "1.0.0"
+
+notes: |
+  Compare by document, not by code or label text: the prompt does not fix a
+      code vocabulary. The mentoring plan is is_required false because NSF
+      requires it only when the project supports postdoctoral researchers or
+      graduate students. Page limits and formats follow the PAPPG in force when
+      the case was written; update expected.json when the PAPPG changes them.

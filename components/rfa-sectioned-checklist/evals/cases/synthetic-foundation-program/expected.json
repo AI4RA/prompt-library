@@ -1,0 +1,311 @@
+{
+  "summary": "The Example Watershed Foundation's Community Water Research Grants fund applied research that helps rural communities protect drinking-water sources, with at least one community partner. Awards of $50,000 to $150,000 for up to 24 months; about 8 awards are expected. Applications are due April 30, 2027.",
+  "sections": [
+    {
+      "section_key": "dates_deadlines",
+      "section_label": "Dates and Deadlines",
+      "section_type": "table",
+      "summary_text": null,
+      "items": [
+        {
+          "item_key": "announcement_date",
+          "item_label": "Posted",
+          "item_value": "January 15, 2027",
+          "item_detail": null,
+          "item_type": "date",
+          "parsed_date": "2027-01-15",
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": false
+        },
+        {
+          "item_key": "loi_deadline",
+          "item_label": "Letter of intent due",
+          "item_value": "February 26, 2027",
+          "item_detail": null,
+          "item_type": "date",
+          "parsed_date": "2027-02-26",
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": true
+        },
+        {
+          "item_key": "submission_deadline",
+          "item_label": "Full application due",
+          "item_value": "April 30, 2027",
+          "item_detail": "5:00 p.m. Eastern",
+          "item_type": "date",
+          "parsed_date": "2027-04-30",
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "section_key": "eligibility",
+      "section_label": "Eligibility",
+      "section_type": "rule_list",
+      "summary_text": null,
+      "items": [
+        {
+          "item_key": null,
+          "item_label": "Eligible institutions",
+          "item_value": "Accredited nonprofit colleges and universities in the United States",
+          "item_detail": null,
+          "item_type": "rule",
+          "parsed_date": null,
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": true
+        },
+        {
+          "item_key": null,
+          "item_label": "PI appointment",
+          "item_value": "The principal investigator must hold a faculty appointment",
+          "item_detail": null,
+          "item_type": "rule",
+          "parsed_date": null,
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": true
+        },
+        {
+          "item_key": null,
+          "item_label": "Applications per institution",
+          "item_value": "No more than two",
+          "item_detail": null,
+          "item_type": "integer",
+          "parsed_date": null,
+          "parsed_number": 2,
+          "parsed_boolean": null,
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "section_key": "award_information",
+      "section_label": "Award Information",
+      "section_type": "key_value",
+      "summary_text": null,
+      "items": [
+        {
+          "item_key": "funding_floor",
+          "item_label": "Minimum award",
+          "item_value": "$50,000",
+          "item_detail": null,
+          "item_type": "currency",
+          "parsed_date": null,
+          "parsed_number": 50000,
+          "parsed_boolean": null,
+          "is_required": false
+        },
+        {
+          "item_key": "funding_ceiling",
+          "item_label": "Maximum award",
+          "item_value": "$150,000",
+          "item_detail": null,
+          "item_type": "currency",
+          "parsed_date": null,
+          "parsed_number": 150000,
+          "parsed_boolean": null,
+          "is_required": false
+        },
+        {
+          "item_key": "expected_awards",
+          "item_label": "Expected number of awards",
+          "item_value": "8",
+          "item_detail": null,
+          "item_type": "integer",
+          "parsed_date": null,
+          "parsed_number": 8,
+          "parsed_boolean": null,
+          "is_required": false
+        },
+        {
+          "item_key": "max_duration_months",
+          "item_label": "Project period",
+          "item_value": "Up to 24 months",
+          "item_detail": null,
+          "item_type": "duration",
+          "parsed_date": null,
+          "parsed_number": 24,
+          "parsed_boolean": null,
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "section_key": "required_components",
+      "section_label": "Required Application Components",
+      "section_type": "table",
+      "summary_text": null,
+      "items": [
+        {
+          "item_key": "project_narrative",
+          "item_label": "Project narrative",
+          "item_value": "10 pages maximum",
+          "item_detail": "11-point font, 1-inch margins; must describe data sharing with the community partner",
+          "item_type": "text",
+          "parsed_date": null,
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": true
+        },
+        {
+          "item_key": "budget",
+          "item_label": "Budget and budget justification",
+          "item_value": "Justification 3 pages maximum",
+          "item_detail": null,
+          "item_type": "text",
+          "parsed_date": null,
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": true
+        },
+        {
+          "item_key": "cv",
+          "item_label": "CV",
+          "item_value": "2 pages",
+          "item_detail": "One for each key person",
+          "item_type": "text",
+          "parsed_date": null,
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": true
+        },
+        {
+          "item_key": "partner_commitment_letter",
+          "item_label": "Letter of commitment from the community partner",
+          "item_value": null,
+          "item_detail": null,
+          "item_type": "text",
+          "parsed_date": null,
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": true
+        }
+      ]
+    },
+    {
+      "section_key": "optional_components",
+      "section_label": "Optional Application Components",
+      "section_type": "table",
+      "summary_text": null,
+      "items": [
+        {
+          "item_key": "letters_of_support",
+          "item_label": "Letters of support",
+          "item_value": "Up to three",
+          "item_detail": null,
+          "item_type": "text",
+          "parsed_date": null,
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "section_key": "budget_requirements",
+      "section_label": "Budget Requirements",
+      "section_type": "rule_list",
+      "summary_text": null,
+      "items": [
+        {
+          "item_key": "indirect_cost_limit",
+          "item_label": "Indirect costs",
+          "item_value": "Limited to 10% of direct costs",
+          "item_detail": null,
+          "item_type": "rule",
+          "parsed_date": null,
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": true
+        },
+        {
+          "item_key": "equipment_limit",
+          "item_label": "Equipment",
+          "item_value": "Equipment over $5,000 per item is not allowed",
+          "item_detail": null,
+          "item_type": "rule",
+          "parsed_date": null,
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": true
+        },
+        {
+          "item_key": "cost_sharing",
+          "item_label": "Cost sharing required",
+          "item_value": "No",
+          "item_detail": null,
+          "item_type": "boolean",
+          "parsed_date": null,
+          "parsed_number": null,
+          "parsed_boolean": false,
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "section_key": "submission_detail",
+      "section_label": "Submission Details",
+      "section_type": "table",
+      "summary_text": null,
+      "items": [
+        {
+          "item_key": "submission_method",
+          "item_label": "Submission method",
+          "item_value": "Foundation online application portal",
+          "item_detail": "Single PDF",
+          "item_type": "text",
+          "parsed_date": null,
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": true
+        },
+        {
+          "item_key": "rfa_number",
+          "item_label": "RFA number",
+          "item_value": "EWF-2027-01",
+          "item_detail": null,
+          "item_type": "text",
+          "parsed_date": null,
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": false
+        }
+      ]
+    },
+    {
+      "section_key": "special_requirements",
+      "section_label": "Special Requirements",
+      "section_type": "rule_list",
+      "summary_text": null,
+      "items": [
+        {
+          "item_key": null,
+          "item_label": "Community partner",
+          "item_value": "At least one community partner must be involved",
+          "item_detail": null,
+          "item_type": "rule",
+          "parsed_date": null,
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": true
+        },
+        {
+          "item_key": null,
+          "item_label": "Data sharing",
+          "item_value": "Describe in the project narrative how data will be shared with the community partner",
+          "item_detail": null,
+          "item_type": "rule",
+          "parsed_date": null,
+          "parsed_number": null,
+          "parsed_boolean": null,
+          "is_required": true
+        }
+      ]
+    }
+  ]
+}

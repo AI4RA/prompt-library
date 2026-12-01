@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AI4RA/prompt-library/components/rfa-sectioned-checklist/schema.json",
+  "title": "RFA Sectioned Checklist — Output",
+  "description": "One object summarizing a funding opportunity announcement and listing every requirement, deadline and constraint it states, grouped into sections of typed items. The prompt asks for null wherever a value cannot be determined.",
+  "version": "1.0.0",
+  "type": "object",
+  "required": [
+    "summary",
+    "sections"
+  ],
+  "properties": {
+    "summary": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Two to three sentence overview of the funding opportunity."
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/section"
+      },
+      "description": "Only sections with extracted data are included."
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "required": [
+        "section_key",
+        "section_label",
+        "section_type",
+        "items"
+      ],
+      "properties": {
+        "section_key": {
+          "type": "string",
+          "description": "Machine-readable key. The prompt names dates_deadlines, eligibility, award_information, required_components, optional_components, budget_requirements, submission_detail, special_requirements and important_notes; models sometimes return variants."
+        },
+        "section_label": {
+          "type": "string",
+          "description": "Human-readable section heading."
+        },
+        "section_type": {
+          "enum": [
+            "key_value",
+            "table",
+            "rule_list",
+            "narrative",
+            "mixed"
+          ]
+        },
+        "summary_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Section-level summary."
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "item_label"
+      ],
+      "properties": {
+        "item_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Machine-readable identifier. Preferred values include submission_deadline, loi_deadline, preproposal_deadline, announcement_date, funding_floor, funding_ceiling, expected_awards, max_duration_months, submission_method, rfa_number, opportunity_number, cfda_number and program_code."
+        },
+        "item_label": {
+          "type": "string",
+          "description": "Name or left-column value."
+        },
+        "item_value": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Extracted value or right column."
+        },
+        "item_detail": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Notes, special requirements, third column."
+        },
+        "item_type": {
+          "enum": [
+            "text",
+            "date",
+            "currency",
+            "integer",
+            "boolean",
+            "duration",
+            "rule"
+          ]
+        },
+        "parsed_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "ISO date YYYY-MM-DD when item_type is date."
+        },
+        "parsed_number": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Plain number for currency (no $ or commas) and duration (months) items."
+        },
+        "parsed_boolean": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "is_required": {
+          "type": "boolean",
+          "description": "True for mandatory application components, false for optional."
+        }
+      }
+    }
+  }
+}

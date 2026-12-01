@@ -1607,3 +1607,64 @@ components:
         notes: >
           Mirrors a University of Idaho OSP billing report; no shared UDM
           fields are read or produced.
+
+  rfa-sectioned-checklist:
+    output_contract:
+      format: json_object
+      scope: repo_local_rfa_sections_contract
+      notes: >
+        Repo-local contract: a summary plus sections of typed items (parsed
+        dates, numbers and booleans) from an announcement's OCR text. The JSON
+        layout is written into the prompt itself; schema.json describes it.
+    triad_integration:
+      evaluation_datasets: []
+      harness_notes: >
+        Send prompt.md's prompt section verbatim as the system message and the
+        announcement's OCR markdown as the user message. One synthetic case so
+        far; compare it with rfa-checklist-extraction-udm on a shared reference
+        set before relying on either.
+    related_components:
+      - slug: rfa-checklist-extraction-udm
+        relationship: alternative_design_same_task
+        notes: Field-level output with evidence, for the same announcements.
+
+  sponsor-standard-documents:
+    output_contract:
+      format: json_array
+      scope: repo_local_document_requirements_contract
+      notes: >
+        Repo-local contract: the documents a sponsor typically requires for all
+        research proposals, with free-text codes.
+    triad_integration:
+      evaluation_datasets: []
+      harness_notes: >
+        First pass of a two-pass pipeline; its output becomes the
+        sponsor_defaults_json input of rfa-document-requirement-changes.
+    related_components:
+      - slug: rfa-document-requirement-changes
+        relationship: paired_two_pass_pipeline
+        notes: Defaults feed the announcement-specific pass.
+      - slug: sponsor-doc-defaults-udm
+        relationship: alternative_design_same_task
+        notes: Same question with a fixed code vocabulary and conditional requirements.
+
+  rfa-document-requirement-changes:
+    output_contract:
+      format: json_array
+      scope: repo_local_document_requirements_contract
+      notes: >
+        Repo-local contract: documents an announcement modifies
+        (modifies_default names the code) or adds, with the announcement's
+        words in source_text.
+    triad_integration:
+      evaluation_datasets: []
+      harness_notes: >
+        Replace {sponsor_defaults_json} in the prompt text with the first
+        pass's output before sending; hash the prompt before substitution.
+    related_components:
+      - slug: sponsor-standard-documents
+        relationship: paired_two_pass_pipeline
+        notes: Produces the sponsor_defaults_json input.
+      - slug: solicitation-doc-modifications-udm
+        relationship: alternative_design_same_task
+        notes: Same question with a fixed code vocabulary.
