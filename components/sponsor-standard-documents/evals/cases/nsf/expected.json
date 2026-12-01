@@ -29,9 +29,18 @@
   {
     "code": "biosketch",
     "label": "Biographical Sketch",
-    "description": "Professional preparation, appointments, products and synergistic activities for each senior person.",
+    "description": "Professional preparation, appointments and positions, and products for each senior or key person.",
     "page_limit": null,
     "format_spec": "NSF-approved format (SciENcv)",
+    "is_required": true,
+    "is_per_person": true
+  },
+  {
+    "code": "synergistic_activities",
+    "label": "Synergistic Activities",
+    "description": "Up to five distinct examples of each senior or key person's professional and scholarly activities, submitted as a separate document since PAPPG 24-1.",
+    "page_limit": 1,
+    "format_spec": null,
     "is_required": true,
     "is_per_person": true
   },
