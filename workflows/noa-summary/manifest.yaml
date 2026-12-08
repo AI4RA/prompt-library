@@ -1,5 +1,10 @@
 # Authored source for the NOA Summary Vandalizer workflow.
 #
+# === v1.0.1 (2026-12-08): leftover KB wording removed (PATCH) ===
+# Both extraction prompts still told the model it received knowledge-base
+# chunks from a previous step, which v1.0.0 removed. That sentence is gone;
+# "extract every fact from the NoA itself" is kept. No other change.
+#
 # === v1.0.0 (2026-08-13): KB STEP REMOVED (MAJOR, 3 steps -> 2) ===
 # The Step 0 KnowledgeBaseQuery lookup referenced in the historical
 # topology notes below was removed -- it was inert on a fresh import
@@ -50,12 +55,12 @@ description: >
   Administrative Requirements) with finances and deadlines in tables and
   critical restrictions / required approvals bolded.
 
-workflow_version: 1.0.0
+workflow_version: 1.0.1
 vandalizer_schema_version: 2
 status: experimental
 owner: ui-insight
 created: 2026-07-15
-updated: 2026-08-13
+updated: 2026-12-08
 
 components:
   - slug: noa-summary-udm
@@ -107,7 +112,7 @@ steps:
         input_sources:
           - workflow_documents
         prompt_inline: |
-          You are analyzing a federal grant Notice of Award (NoA) for university sponsored-programs review. You receive the uploaded NoA AND any knowledge-base chunks the previous step retrieved in your CONTEXT. Use the KB chunks ONLY to interpret regulatory references; extract every fact from the NoA itself.
+          You are analyzing a federal grant Notice of Award (NoA) for university sponsored-programs review. Extract every fact from the NoA itself.
 
           Extract ALL basic award information and financial terms. Be 100% accurate and review the ENTIRE document. Quote dollar amounts and dates VERBATIM ("$52,947.00", not "$53K"; "09/30/2027", not "Sept 2027"). Never invent values.
 
@@ -166,7 +171,7 @@ steps:
         input_sources:
           - workflow_documents
         prompt_inline: |
-          You are analyzing a federal grant Notice of Award (NoA) for university sponsored-programs review. You receive the uploaded NoA AND any knowledge-base chunks the previous step retrieved in your CONTEXT. Use the KB chunks ONLY to interpret regulatory references; extract every fact from the NoA itself.
+          You are analyzing a federal grant Notice of Award (NoA) for university sponsored-programs review. Extract every fact from the NoA itself.
 
           Extract ALL compliance requirements, administrative obligations, and special conditions. Be 100% accurate and review the ENTIRE document. Preserve imperative language ("must", "shall", "required", "prior approval") verbatim. Quote deadlines and dollar thresholds exactly. Never invent requirements.
 

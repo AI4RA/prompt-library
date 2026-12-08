@@ -4100,7 +4100,7 @@
       "slug": "noa-summary",
       "name": "NOA Summary",
       "description": "Uploads a federal Notice of Award (NoA) and returns an RA-friendly Markdown Grant Award Summary for a university Office of Sponsored Programs: a five-part synthesis (Key Personnel & Contacts; Grant Summary At-a-Glance; Financial & Period of Performance; Reporting & Critical Deadlines; Key Compliance & Administrative Requirements) with finances and deadlines in tables and critical restrictions / required approvals bolded.",
-      "workflow_version": "1.0.0",
+      "workflow_version": "1.0.1",
       "status": "experimental",
       "vandalizer_schema_version": 2,
       "paths": {
