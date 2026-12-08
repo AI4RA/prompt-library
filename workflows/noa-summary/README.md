@@ -14,6 +14,8 @@ Award Summary** for a university Office of Sponsored Programs.
 Finances and deadlines render as tables; critical restrictions and required
 approvals are bolded.
 
+> **v1.0.1 (leftover KB wording removed):** the extraction prompts no longer tell the model it receives knowledge-base chunks from a previous step. See the [CHANGELOG](CHANGELOG.md).
+
 > **v1.0.0 (KB step removed):** the optional Knowledge Base lookup step was removed (MAJOR, 3 steps → 2) — it was inert on import (Vandalizer blanks `kb_uuid`). Extraction tasks now read the uploaded documents directly. Mirrors `rfa-checklist-extraction` v1.0.0. See the [CHANGELOG](CHANGELOG.md).
 
 ## Topology

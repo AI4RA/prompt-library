@@ -2,6 +2,10 @@
 
 Versions follow semver and match `workflow_version` in `manifest.yaml`.
 
+## 1.0.1 — 2026-12-08
+
+**PATCH — remove leftover knowledge-base wording.** Both extraction prompts still opened by telling the model it received "knowledge-base chunks the previous step retrieved" and should use them only for regulatory references. v1.0.0 removed that step, so the model was told about input it never gets. The sentence is removed; "Extract every fact from the NoA itself." is kept. No change to fields, steps, consolidation or the validation plan. `vandalizer.json` rebuilt.
+
 ## 1.0.0 — 2026-08-13
 
 **MAJOR — remove the KB lookup step (3 steps → 2).** The optional `KnowledgeBaseQuery` Step 0 was inert on a fresh import (Vandalizer blanks `kb_uuid` by design, so the operator always had to attach a KB manually) and confused operators comparing the imported workflow against their live Vandalizer copies. Mirrors `rfa-checklist-extraction` v1.0.0 (PR #50) and `export-to-banner-extraction` v1.0.0 (PR #52).
